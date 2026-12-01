@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="./src/output.css" rel="stylesheet">
+            <title>FloraDesk - Gestion de pépinière</title>
+        </head>
+        <body class="bg-[#F3F1E7] text-[#24352C]">
+            <header class="bg-[#204F3D] text-white p-5">
+                <div class="flex flex-col gap-4 mx-auto md:flex-row md:items-center md:justify-between ">
+                    <h1 class="text-2xl font-bold" > FloraDesk</h1>
+                    <input type="search" id="searchInput" placeholder="Rechercher par nom commun ou scientifique" class="w-full border rounded-full bg-[#356B55] px-5 py-3 placeholder:text-gray-300   md:w-1/2">
+                    <button id="btnAjouter" class="rounded-full bg-[#F5B83D] px-6 py-3 font-semibold text-[#24352C] hover:bg-yellow-400">+ Ajouter une plante</button>
+                </div>
+            </header>
+            <main class="mx-auto p-5">
+                <section id="dashboard" class="flex flex-wrap items-stretch gap-3">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="w-40 rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class = "text-gray-600 ">Références</h2>
+                            <p  id = "totalReferences" class="mt-2 text-4xl font-bold text-[#204F3D]">0</p>
+                        </div>
+                    
+                        <div class="w-40 rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class="text-gray-600" >Unités en stock</h2>
+                            <p  id = "totalQuantity" class="mt-2 text-4xl font-bold text-[#204F3D]">0</p>
+                        </div>
+                        <div class="w-40 rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class="text-gray-600">Valeur totale</h2>
+                            <p  id = "totalValue" class="mt-2 text-4xl font-bold text-[#204F3D]">0DH</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-[#204F3D] p-5 text-white">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-semibold">Météo de la pépinière</h2>
+                            <select id="citySelect" class="rounded-lg bg-[#356B55] p-2 text-white">
+                                <option value="Casablanca">Casablanca</option>
+                                <option value="Safi">Safi</option>
+                                <option value="Rabat">Rabat</option>
+                                <option value="Agadir">Agadir</option>
+                                <option value="Marrakech">Marrakech</option>
+                            </select>
+                        </div>
+                        <p  id = "temperature" class="mt-3 text-4xl font-bold">0°C</p>
+                        <p  id="vent" class="mt-2 text-sm">Vent 0 km/h - Pluie 0 mm</p>
+                        <p class="mt-3 rounded-lg bg-[#356B55] p-3 text-sm">Temps sec : surveiller l'hydratation.</p>
+                    </div>
+                </section>
+                <section id="inventory" class="mt-8">
+                    <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                        <h2 class="text-2xl font-bold">Inventaire</h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button data-category="all" class="rounded-full bg-[#204F3D] px-5 py-3 text-white">Toutes</button>
+                            <button data-category="Plante d'intérieur" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Intérieur</button>
+                            <button data-category="Aromatique" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Aromatique</button>
+                            <button data-category="Arbre fruitier" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Fruitier</button>
+                            <button data-category="Succulente" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Succulente</button>
+                            <button data-category="Plante ornementale" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Ornementale</button>
+                            <select id = "sortSelect" class="rounded-xl border border-[#C9C5B6] bg-white px-4 py-3">
+                                <option value="nom-croi">Nom A-Z</option>
+                                <option value="nom-dec">Nom Z-A</option>
+                                <option value="prix-croi">Prix croissant</option>
+                                <option value="prix-dec">Prix décroissant</option>
+                                <option value="quantite-croi">Stock croissant</option>
+                                <option value="quantite-dec">Stock décroissant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="plantsList" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    </div>
+                </section>
+            </main>
+        
+            <footer class="mt-8 bg-[#204F3D] p-6 text-white">
+                <div class="mx-auto max-w-6xl">
+                    <h2 class="text-xl font-bold">FloraDesk </h2>
+                    <p class="mt-2 text-green-200">Gérez votre pépinière et cultivez votre réussite.</p>
+                    <p class="mt-4 text-sm">© 2026 FloraDesk - Tous droits réservés.</p>
+                </div>
+            </footer>
+            <script type="module" src="./js/app.js"></script>
+        </body>
+    </html>
