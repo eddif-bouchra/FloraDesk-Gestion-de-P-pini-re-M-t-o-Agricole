@@ -1,8 +1,19 @@
-const response = await fetch("./data/plants.json");
-const data = await response.json();
-const plants = data.plants
+export async function getPlant() {
+try{
+    const response = await fetch("./data/plants.json");
+    if(!response.ok){
+        throw new Error("Erreur lors du chargement des plantes")
+    }
+    const data = await response.json();
+    const plants = data.plants
+    return plants
+    }catch (error){
+        console.log(error)
+    }
+}
 //console.log(plants);
 const plantsList = document.querySelector("#plantsList");
+const loading = document.querySelector("#loading");
 function affichePlants(list){
     list.forEach(element => {
        
@@ -28,4 +39,7 @@ function affichePlants(list){
         plantsList.appendChild(card);
     });
 }
-affichePlants(plants);
+getPlant().then(plants => {
+    loading.style.display ="none"
+    affichePlants(plants);
+});
