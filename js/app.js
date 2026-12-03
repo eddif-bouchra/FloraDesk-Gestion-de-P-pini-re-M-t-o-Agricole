@@ -19,7 +19,6 @@ const erreurNom = document.createElement("p");
 const erreurPrix = document.createElement("p");
 const erreurQuantity = document.createElement("p");
 const erreurCategory = document.createElement("p");
-// Ajouter les messages d'erreur dans le DOM
 nom.insertAdjacentElement("afterend", erreurNom);
 price.insertAdjacentElement("afterend", erreurPrix);
 quantity.insertAdjacentElement("afterend", erreurQuantity);
@@ -30,13 +29,19 @@ erreurQuantity.className = "text-red-600 text-sm";
 erreurCategory.className = "text-red-600 text-sm";
 const popup = document.querySelector("#popup");
 const formAddPlant = document.querySelector("#formAddPlant");
-
+const totalRefe = document.querySelector("#totalReferences");
+const totalQuantity = document.querySelector("#totalQuantity");
+const totalValue = document.querySelector("#totalValue");
  let allP = [];
 getPlant().then(plants => {
     if (plants) {
         loading.style.display = "none";
         allP = plants;
+        nmbTotal();
+        UniteStock();
+        ValeurTotal();
         affichePlants(plants);
+        
 
     }
 });
@@ -51,9 +56,12 @@ categorBtn.forEach(button =>{
     const resultat = filterPlants(allP,category);
     plantsList.innerHTML="";
     affichePlants(resultat)
+    
+})
 
 })
-})
+let modifierId = null;
+const btnAjouter = document.querySelector("#btnAjouter");
 enregistrer.addEventListener("click", () => {
 
     const nomOk = validerNom(nom.value);
@@ -69,19 +77,35 @@ enregistrer.addEventListener("click", () => {
     if (!nomOk || !prixOk || !quantityOK || !categoryOK) {
         return;
     }
-
+    const anciennePlante = allP.find((p) => {
+        return p.id === modifierId;
+    });
     const newPlant = {
-    id: Date.now(),
-    name: nom.value,
-    scientificName: scientificName.value,
-    category: category.value,
-    exposition: "",
-    watering: "",
-    quantity: Number(quantity.value),
-    price: Number(price.value),
-    image: image.value
-};
+        id: modifierId === null ? Date.now() : modifierId,
+        name: nom.value,
+        scientificName: scientificName.value,
+        category: category.value,
+        exposition: anciennePlante ? anciennePlante.exposition : "",
+        watering: anciennePlante ? anciennePlante.watering : "",
+        quantity: Number(quantity.value),
+        price: Number(price.value),
+        image: image.value
+    };
+if(modifierId === null){
 allP.push(newPlant);
+}
+else{
+    const i = allP.findIndex((p) => {
+        return p.id === modifierId;
+    });
+    if(i === -1){
+        return
+    }
+    allP[i] = newPlant;
+}
+nmbTotal();
+UniteStock();
+ValeurTotal();
 plantsList.innerHTML = "";
 affichePlants(allP);
 // Fermer le popup
@@ -90,5 +114,49 @@ popup.classList.remove("flex");
 
 // Vider le formulaire
 formAddPlant.reset();
+modifierId = null;
+});
+function nmbTotal(){
+    totalRefe.textContent = allP.length
+}
+function UniteStock() {
+    const total = allP.reduce((acc, plante) => {
+        return acc + Number(plante.quantity);
+    }, 0);
 
+    totalQuantity.textContent = total;
+}
+function ValeurTotal(){
+    const totale = allP.reduce((acc,plante) => {
+        return acc + Number(plante.price) * Number(plante.quantity);
+    },0);
+    totalValue.textContent = totale.toFixed(2);
+}
+
+plantsList.addEventListener("click", (e) => {
+    const button = e.target;
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    if (action === "edit") {
+        const plant = allP.find((p) => {
+            return p.id === id;
+        });
+        if (!plant) {
+            return;
+        }
+        modifierId = plant.id;
+        nom.value = plant.name;
+        scientificName.value = plant.scientificName;
+        category.value = plant.category;
+        quantity.value = plant.quantity;
+        price.value = plant.price;
+        image.value = plant.image;
+        popup.classList.remove("hidden");
+        popup.classList.add("flex");
+    }
+});
+btnAjouter.addEventListener("click", () => {
+    modifierId = null;
+    formAddPlant.reset();
 });

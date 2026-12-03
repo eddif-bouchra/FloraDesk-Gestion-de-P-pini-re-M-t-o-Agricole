@@ -36,8 +36,8 @@ try{
             </div>
             <p class="text-lg font-bold text-green-700 mt-3">${element.price} DH</p>
             <div class="flex gap-2 mt-4">
-                <button class="bg-green-700 text-white px-4 py-2 rounded-lg">Modifier</button>
-                <button class="bg-red-600 text-white px-4 py-2 rounded-lg">Supprimer</button>
+                <button class="bg-green-700 text-white px-4 py-2 rounded-lg" data-action = "edit" data-id = "${element.id}">Modifier</button>
+                <button class="bg-red-600 text-white px-4 py-2 rounded-lg" data-action = "delete" data-id = "${element.id}">Supprimer</button>
             </div>
         </div>
         `;
