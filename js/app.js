@@ -30,13 +30,19 @@ erreurQuantity.className = "text-red-600 text-sm";
 erreurCategory.className = "text-red-600 text-sm";
 const popup = document.querySelector("#popup");
 const formAddPlant = document.querySelector("#formAddPlant");
-
+const totalRefe = document.querySelector("#totalReferences");
+const totalQuantity = document.querySelector("#totalQuantity");
+const totalValue = document.querySelector("#totalValue");
  let allP = [];
 getPlant().then(plants => {
     if (plants) {
         loading.style.display = "none";
         allP = plants;
+        nmbTotal();
+        UniteStock();
+        ValeurTotal();
         affichePlants(plants);
+        
 
     }
 });
@@ -51,8 +57,9 @@ categorBtn.forEach(button =>{
     const resultat = filterPlants(allP,category);
     plantsList.innerHTML="";
     affichePlants(resultat)
-
+    
 })
+
 })
 enregistrer.addEventListener("click", () => {
 
@@ -82,6 +89,9 @@ enregistrer.addEventListener("click", () => {
     image: image.value
 };
 allP.push(newPlant);
+nmbTotal()
+UniteStock()
+ValeurTotal()
 plantsList.innerHTML = "";
 affichePlants(allP);
 // Fermer le popup
@@ -92,3 +102,19 @@ popup.classList.remove("flex");
 formAddPlant.reset();
 
 });
+function nmbTotal(){
+    totalRefe.textContent = allP.length
+}
+function UniteStock() {
+    const total = allP.reduce((acc, plante) => {
+        return acc + Number(plante.quantity);
+    }, 0);
+
+    totalQuantity.textContent = total;
+}
+function ValeurTotal(){
+    const totale = allP.reduce((acc,plante) => {
+        return acc + Number(plante.price) * Number(plante.quantity);
+    },0);
+    totalValue.textContent = totale
+}
