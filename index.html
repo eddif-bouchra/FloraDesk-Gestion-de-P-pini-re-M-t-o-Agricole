@@ -72,8 +72,40 @@
                     <div id="plantsList" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     </div>
                 </section>
+
+                <!-- Popup Ajouter -->
+                <div id="popup" class="fixed hidden inset-0 z-50 items-center justify-center bg-black/40 p-4">
+                    <form id="formAddPlant" class="flex w-full max-w-md max-h-[90vh] overflow-y-auto flex-col gap-4 rounded-l-3xl border border-gray-200 bg-white p-6 shadow-2xl">
+                        <h2 class="text-xl font-bold text-green-800">Ajouter une plante</h2>
+                        <label for="nom">Nom de la plante</label>
+                        <input id="nom" type="text" class="border rounded-xl p-2" placeholder="Entrer le nom de la plante">
+                        <label for="scientificName">Nom scientifique</label>
+                        <input id="scientificName" type="text" class="border rounded-xl p-2"placeholder="Entrer le nom scientifique">
+                        <label for="category">Catégorie</label>
+                        <select id="category" class="border rounded-xl p-2">
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                        <label for="quantity">Quantité en stock</label>
+                        <input id="quantity" type="number" class="border rounded-xl p-2"placeholder="Entrer la quantité">
+                        <label for="price">Prix (DH)</label>
+                        <input id="price" type="number" class="border rounded-xl p-2" placeholder="Entrer le prix">
+                        <label for="image">Image (URL)</label>
+                        <input id="image" type="text"  class="border rounded-xl p-2" placeholder="Entrer le lien de l'image">
+                        <div class="flex items-center justify-center gap-4">
+                            <button id="enregistrer"type="button"class="flex-1 rounded-xl bg-green-700 p-3 font-bold text-white hover:opacity-90"> Ajouter</button>
+                            <button id="annuler"type="button"class="flex-1 rounded-xl border border-gray-300 p-3 font-semibold hover:bg-gray-100">Fermer</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- Popup Modifier -->
+                -
+                </div>
             </main>
-        
             <footer class="mt-8 bg-[#204F3D] p-6 text-white">
                 <div class="mx-auto max-w-6xl">
                     <h2 class="text-xl font-bold">FloraDesk </h2>
