@@ -1,6 +1,6 @@
 import { getPlant, affichePlants } from "./plants.js";
 import { SearchPlants } from "./search.js";
-import { filterPlants } from "./filter.js";
+import { filterPlants, sortCategort } from "./filter.js";
 import "./ajouter.js";
 import {validerNom,validerPrix,validerQuantity} from "./validation.js";
 
@@ -32,6 +32,7 @@ const formAddPlant = document.querySelector("#formAddPlant");
 const totalRefe = document.querySelector("#totalReferences");
 const totalQuantity = document.querySelector("#totalQuantity");
 const totalValue = document.querySelector("#totalValue");
+const sortSelect = document.querySelector("#sortSelect");
  let allP = [];
 getPlant().then(plants => {
     if (plants) {
@@ -175,5 +176,12 @@ btnAjouter.addEventListener("click", () => {
     formAddPlant.reset();
 });
 
+
+sortSelect.addEventListener("change",(e) => {
+    const choice = e.target.value;
+    const sorted = sortCategort(allP,choice);
+    plantsList.innerHTML="";
+    affichePlants(sorted);
+})
 
 // const tjriba = document.querySelector("#")
