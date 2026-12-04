@@ -44,3 +44,42 @@ try{
         plantsList.appendChild(card);
     });
 }
+
+export async function getWeather(cityName) {
+    try {
+        const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=100&language=en&format=json`
+        );
+
+        if (!geoResponse.ok) {
+            throw new Error(`Faild to get city informations: ${geoResponse.status}`);
+        }
+
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+            throw new Error("Te city not found");
+        }
+
+        const { latitude, longitude, name } = geoData.results[0];
+
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code&timezone=auto`;
+        const weatherResponse = await fetch(weatherUrl);
+
+        if (!weatherResponse.ok) {
+            throw new Error(`Faild to get the weather: ${weatherResponse.status}`);
+        }
+
+        const weatherData = await weatherResponse.json();
+
+        return {
+            city: name,
+            ...weatherData
+        };
+
+    } catch (error) {
+        console.error("Error waihle getting data:", error.message);
+        throw error;
+    }
+}
+// const x = await getWeather("safi");
+// console.log(x)

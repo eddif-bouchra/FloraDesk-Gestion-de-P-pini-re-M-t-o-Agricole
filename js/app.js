@@ -3,6 +3,7 @@ import { SearchPlants } from "./search.js";
 import { filterPlants, sortCategort } from "./filter.js";
 import "./ajouter.js";
 import {validerNom,validerPrix,validerQuantity} from "./validation.js";
+import { getWeather } from "./plants.js";
 
 const loading = document.querySelector("#loading");
 const plantsList = document.querySelector("#plantsList");
@@ -33,6 +34,8 @@ const totalRefe = document.querySelector("#totalReferences");
 const totalQuantity = document.querySelector("#totalQuantity");
 const totalValue = document.querySelector("#totalValue");
 const sortSelect = document.querySelector("#sortSelect");
+const searchBtn = document.querySelector("#searchBtn");
+const weather = document.querySelector("#weather");
  let allP = [];
 getPlant().then(plants => {
     if (plants) {
@@ -182,6 +185,19 @@ sortSelect.addEventListener("change",(e) => {
     const sorted = sortCategort(allP,choice);
     plantsList.innerHTML="";
     affichePlants(sorted);
+})
+const temperature = document.querySelector("#temperature");
+const vent = document.querySelector("#vent");
+const vente = document.querySelector("#vente");
+searchBtn.addEventListener("click",async () =>{
+   const d = await getWeather(weather.value.trim());
+   temperature.textContent = d.current.temperature_2m;
+   vent.textContent = d.current.wind_speed_10m;
+   vente.textContent = d.current.precipitation;
+;
+
+
+   console.log(d)
 })
 
 // const tjriba = document.querySelector("#")
