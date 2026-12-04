@@ -23,7 +23,7 @@ try{
     list.forEach(element => {
        
         const card = document.createElement("div");
-         card.className = "bg-white rounded-2xl border border-gray-200 overflow-hidden"
+        card.className = "cartt bg-white rounded-2xl border border-gray-200 overflow-hidden"
         card.innerHTML = `<div class="h-36 bg-green-100"><img src ="${element.image}" alt="${element.name}" class="w-full h-full object-cover"></div>
         <div class="p-4">
             <h3 class="font-bold text-lg text-gray-800">${element.name}</h3>

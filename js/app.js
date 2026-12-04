@@ -56,7 +56,7 @@ categorBtn.forEach(button =>{
     const resultat = filterPlants(allP,category);
     plantsList.innerHTML="";
     affichePlants(resultat)
-    
+
 })
 
 })
@@ -155,8 +155,25 @@ plantsList.addEventListener("click", (e) => {
         popup.classList.remove("hidden");
         popup.classList.add("flex");
     }
+    // const confirmation = confirm("Voulez-vous supprimer cette plante ?");
+    if(action === "delete"){
+        const confirmation = confirm("Voulez-vous supprimer cette plante ?");
+        if(confirmation){
+            allP = allP.filter((e) => {
+                return e.id !== id
+            });
+        nmbTotal();
+        UniteStock();
+        ValeurTotal();
+        plantsList.innerHTML = "";
+        affichePlants(allP);
+        }
+    }
 });
 btnAjouter.addEventListener("click", () => {
     modifierId = null;
     formAddPlant.reset();
 });
+
+
+// const tjriba = document.querySelector("#")
