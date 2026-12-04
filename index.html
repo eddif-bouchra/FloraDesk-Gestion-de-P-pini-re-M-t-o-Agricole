@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="./src/output.css" rel="stylesheet">
+            <title>FloraDesk - Gestion de pépinière</title>
+        </head>
+        <body class="bg-[#F3F1E7] text-[#24352C]">
+            <header class="bg-[#204F3D] text-white p-5">
+                <div class="flex flex-col gap-4 mx-auto md:flex-row md:items-center md:justify-between ">
+                    <h1 class="text-2xl font-bold" > FloraDesk</h1>
+                    <input type="search" id="searchInput" placeholder="Rechercher par nom commun ou scientifique" class="w-full border rounded-full bg-[#356B55] px-5 py-3 placeholder:text-gray-300   md:w-1/2">
+                    <button id="btnAjouter" class="rounded-full bg-[#F5B83D] px-6 py-3 font-semibold text-[#24352C] hover:bg-yellow-400">+ Ajouter une plante</button>
+                </div>
+            </header>
+            <main class="mx-auto p-5">
+                <section id="dashboard" class="flex flex-wrap gap-3 items-center justify-around">
+                    <div class="grid grid-cols-3 max-md:grid-cols-2 gap-3">
+                        <div class="w-fit rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class = "text-gray-600 ">Références</h2>
+                            <p  id = "totalReferences" class="mt-2 text-4xl font-bold text-[#204F3D]">0</p>
+                        </div>
+                    
+                        <div class=" w-fit rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class="text-gray-600" >Unités en stock</h2>
+                            <p  id = "totalQuantity" class="mt-2 text-3xl font-bold text-[#204F3D]">0</p>
+                        </div>
+                        <div class="w-fit rounded-2xl border border-[#DEDACB] bg-white p-5">
+                            <h2 class="text-gray-600">Valeur totale</h2>
+                            <p  id = "totalValue" class="mt-2 text-2xl font-bold text-[#204F3D]">0DH</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-[#204F3D] p-5 flex-1 text-white">
+                        <div class="flex items-center justify-between ">
+                            <h2 class="font-semibold">Météo de la pépinière</h2>
+                            <div class="flex   gap-2">
+                            <input id="weather" placeholder="Enter la ville..." class =" text-black px-4 py-1.5 rounded-xl bg-white" >
+                            <div id ="searchBtn"><svg  class =" bg-white  w-8 pt-0.5 rounded-lg" viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 10.7655C5.50003 8.01511 7.44296 5.64777 10.1405 5.1113C12.8381 4.57483 15.539 6.01866 16.5913 8.55977C17.6437 11.1009 16.7544 14.0315 14.4674 15.5593C12.1804 17.0871 9.13257 16.7866 7.188 14.8415C6.10716 13.7604 5.49998 12.2942 5.5 10.7655Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M17.029 16.5295L19.5 19.0005" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg></div>
+                            </div>
+                            <!--<select id="citySelect" class="rounded-lg bg-[#356B55] p-2 text-white">
+                                <option value="Casablanca">Casablanca</option>
+                                <option value="Safi">Safi</option>
+                                <option value="Rabat">Rabat</option>
+                                <option value="Agadir">Agadir</option>
+                                <option value="Marrakech">Marrakech</option>
+                            </select>-->
+                        </div>
+                        <p   class="mt-3 text-4xl font-bold"> <span id="temperature">0</span>°C</p>
+                        <p   class="mt-2 text-sm">Vent <span id="vent">0</span> km/h - Pluie <span id="vente">0</span> mm</p>
+                        <p class="mt-3 rounded-lg bg-[#356B55] p-3 text-sm">Temps sec : surveiller l'hydratation.</p>
+                    </div>
+                </section>
+                <!--<button id="tjriba" class="rounded bg-amber-300 w-3xl">chaimae</button> -->
+                <section id="inventory" class="mt-8">
+                    <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                        <h2 class="text-2xl font-bold">Inventaire</h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button data-category="all" class="rounded-full bg-[#204F3D] px-5 py-3 text-white">Toutes</button>
+                            <button data-category="Plante d'intérieur" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Intérieur</button>
+                            <button data-category="Aromatique" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Aromatique</button>
+                            <button data-category="Arbre fruitier" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Fruitier</button>
+                            <button data-category="Succulente" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Succulente</button>
+                            <button data-category="Plante ornementale" class="rounded-full border border-[#C9C5B6] px-5 py-3 hover:bg-white">Ornementale</button>
+                            <select id = "sortSelect" class="rounded-xl border border-[#C9C5B6] bg-white px-4 py-3">
+                            
+                                <option value="nom-croi">Nom A-Z</option>
+                                <option value="nom-dec">Nom Z-A</option>
+                                <option value="prix-croi">Prix croissant</option>
+                                <option value="prix-dec">Prix décroissant</option>
+                                <option value="quantite-croi">Stock croissant</option>
+                                <option value="quantite-dec">Stock décroissant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p id="loading">Chargement des plantes...</p>
+                    <p id="errorMessage" class="text-red-600 hidden"></p>
+                    <div id="plantsList" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    </div>
+                </section>
+                <div id="popup" class="fixed hidden inset-0 z-50 items-center justify-center bg-black/40 p-4">
+                    <form id="formAddPlant" class="flex w-full max-w-md max-h-[90vh] overflow-y-auto flex-col gap-4 rounded-l-3xl border border-gray-200 bg-white p-6 shadow-2xl">
+                        <h2 class="text-xl font-bold text-green-800">Ajouter une plante</h2>
+                        <label for="nom">Nom de la plante</label>
+                        <input id="nom" type="text" class="border rounded-xl p-2" placeholder="Entrer le nom de la plante">
+                        <label for="scientificName">Nom scientifique</label>
+                        <input id="scientificName" type="text" class="border rounded-xl p-2"placeholder="Entrer le nom scientifique">
+                        <label for="category">Catégorie</label>
+                        <select id="category" class="border rounded-xl p-2">
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                        <label for="quantity">Quantité en stock</label>
+                        <input id="quantity" type="number" class="border rounded-xl p-2"placeholder="Entrer la quantité">
+                        <label for="price">Prix (DH)</label>
+                        <input id="price" type="number" class="border rounded-xl p-2" placeholder="Entrer le prix">
+                        <label for="image">Image (URL)</label>
+                        <input id="image" type="text"  class="border rounded-xl p-2" placeholder="Entrer le lien de l'image">
+                        <div class="flex items-center justify-center gap-4">
+                            <button id="enregistrer"type="button"class="flex-1 rounded-xl bg-green-700 p-3 font-bold text-white hover:opacity-90"> Ajouter</button>
+                            <button id="annuler"type="button"class="flex-1 rounded-xl border border-gray-300 p-3 font-semibold hover:bg-gray-100">Fermer</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+            <footer class="mt-8 bg-[#204F3D] p-6 text-white">
+                <div class="mx-auto max-w-6xl">
+                    <h2 class="text-xl font-bold">FloraDesk </h2>
+                    <p class="mt-2 text-green-200">Gérez votre pépinière et cultivez votre réussite.</p>
+                    <p class="mt-4 text-sm">© 2026 FloraDesk - Tous droits réservés.</p>
+                </div>
+            </footer>
+            <script type="module" src="./js/app.js"></script>
+        </body>
+    </html>
