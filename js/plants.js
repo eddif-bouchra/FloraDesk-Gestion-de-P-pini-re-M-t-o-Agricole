@@ -21,7 +21,6 @@ try{
 
  export function affichePlants(list){
     list.forEach(element => {
-       
         const card = document.createElement("div");
         card.className = "cartt bg-white rounded-2xl border border-gray-200 overflow-hidden"
         card.innerHTML = `<div class="h-36 bg-green-100"><img src ="${element.image}" alt="${element.name}" class="w-full h-full object-cover"></div>
@@ -43,7 +42,8 @@ try{
         `;
         plantsList.appendChild(card);
     });
-}
+
+};
 
 export async function getWeather(cityName) {
     try {
