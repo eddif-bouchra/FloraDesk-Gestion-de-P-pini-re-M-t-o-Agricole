@@ -13,6 +13,7 @@ export function filterPlants(liste,category){
     return filtrer;
 }
 export function sortCategort(liste, choice) {
+    
     if (choice === "nom-croi") {
         const sorted = [...liste].sort((a, b) => {
             return a.name.localeCompare(b.name);
