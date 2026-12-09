@@ -37,6 +37,7 @@ try{
             <div class="flex gap-2 mt-4">
                 <button class="bg-green-700 text-white px-4 py-2 rounded-lg" data-action = "edit" data-id = "${element.id}">Modifier</button>
                 <button class="bg-red-600 text-white px-4 py-2 rounded-lg" data-action = "delete" data-id = "${element.id}">Supprimer</button>
+                
             </div>
         </div>
         `;
@@ -45,11 +46,11 @@ try{
 
 };
 
+
 export async function getWeather(cityName) {
     try {
         const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=100&language=en&format=json`
         );
-
         if (!geoResponse.ok) {
             throw new Error(`Faild to get city informations: ${geoResponse.status}`);
         }
